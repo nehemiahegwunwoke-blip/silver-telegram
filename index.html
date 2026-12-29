@@ -149,6 +149,33 @@
                     <button class="filter-button" type="button" data-filter="grains" aria-pressed="false" aria-controls="market-grid">Grains &amp; seeds</button>
                     <button class="filter-button" type="button" data-filter="dairy" aria-pressed="false" aria-controls="market-grid">Dairy &amp; more</button>
                 </div>
+                <aside class="market-snapshot" aria-label="Marketplace snapshot based on example listings">
+                    <div class="snapshot-intro">
+                        <p class="snapshot-kicker"><span></span> MARKET SNAPSHOT</p>
+                        <h3>A clearer view<br>of what’s growing.</h3>
+                        <p class="snapshot-note">A quick read of the example listings below.</p>
+                    </div>
+                    <div class="snapshot-stats" aria-label="Listing totals">
+                        <div class="snapshot-stat"><strong data-market-total>04</strong><span>sample listings</span></div>
+                        <div class="snapshot-stat"><strong data-market-categories>03</strong><span>listing types</span></div>
+                        <div class="snapshot-stat"><strong data-market-locations>04</strong><span>grower locations</span></div>
+                    </div>
+                    <div class="market-mix" aria-label="Example listing mix by type">
+                        <p class="mix-heading">Example listing mix</p>
+                        <div class="mix-row" data-mix-category="produce">
+                            <span>Fresh produce</span><strong data-mix-count>02</strong>
+                            <span class="mix-track" aria-hidden="true"><span class="market-mix-bar"></span></span>
+                        </div>
+                        <div class="mix-row" data-mix-category="grains">
+                            <span>Grains &amp; seeds</span><strong data-mix-count>01</strong>
+                            <span class="mix-track" aria-hidden="true"><span class="market-mix-bar"></span></span>
+                        </div>
+                        <div class="mix-row" data-mix-category="dairy">
+                            <span>Dairy &amp; more</span><strong data-mix-count>01</strong>
+                            <span class="mix-track" aria-hidden="true"><span class="market-mix-bar"></span></span>
+                        </div>
+                    </div>
+                </aside>
                 <div class="market-grid" id="market-grid" aria-live="polite">
                     <article class="market-card" data-category="produce">
                         <a class="market-photo photo-tomatoes" href="#join" aria-label="Ask about organic heirloom tomatoes"><span class="listing-tag">JUST HARVESTED</span><span class="photo-arrow" aria-hidden="true">↗</span></a>

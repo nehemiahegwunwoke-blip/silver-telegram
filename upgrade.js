@@ -47,6 +47,27 @@
         span.textContent = count;
     });
 
+    const snapshotTotal = document.querySelector("[data-market-total]");
+    if (snapshotTotal) {
+        const categories = new Set(cards.map((card) => card.dataset.category));
+        const locations = new Set(cards.map((card) => {
+            const location = card.querySelector(".listing-location");
+            return location ? location.textContent.trim() : "";
+        }).filter(Boolean));
+
+        snapshotTotal.textContent = String(cards.length).padStart(2, "0");
+        document.querySelector("[data-market-categories]").textContent = String(categories.size).padStart(2, "0");
+        document.querySelector("[data-market-locations]").textContent = String(locations.size).padStart(2, "0");
+
+        document.querySelectorAll("[data-mix-category]").forEach((row) => {
+            const count = cards.filter((card) => card.dataset.category === row.dataset.mixCategory).length;
+            row.querySelector("[data-mix-count]").textContent = String(count).padStart(2, "0");
+            row.querySelector(".market-mix-bar").style.width = cards.length
+                ? `${count / cards.length * 100}%`
+                : "0%";
+        });
+    }
+
     // Remember which product the visitor asked about
     cards.forEach((card) => {
         card.querySelectorAll('a[href="#join"]').forEach((link) => {
