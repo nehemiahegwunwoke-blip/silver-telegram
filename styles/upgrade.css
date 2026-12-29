@@ -1,0 +1,35 @@
+html { scroll-padding-top: 80px; }
+
+/* Header stays reachable while scrolling */
+.site-header { position: fixed; transition: background .2s; }
+.site-header.is-scrolled { background: #1e3425; }
+
+/* Readable text sizes (were 8–10px) */
+.eyebrow, .feature-number, .listing-type, .listing-tag, .hero-visual-kicker { font-size: 12px; letter-spacing: .6px; }
+.listing-location, .market-card-foot, .market-card-foot a, .market-disclaimer, .footer-bottom, .hero-scroll, .form-message { font-size: 13px; }
+.feature-card p, .hero-copy, .intro-copy p, .section-heading-side p, .impact-panel > p:not(.eyebrow), .join-copy > p:last-child { font-size: 16px; }
+.navigation, .button, .text-link, .filter-button, .input-wrap input, .signup-form label { font-size: 14px; }
+.market-card h3 { font-size: 18px; }
+.listing-type, .listing-location, .market-card-foot { color: #56624f; }
+
+.filter-button { min-height: 44px; }
+.market-card-foot a { min-height: 44px; }
+.hero-actions { flex-wrap: wrap; }
+.button-outline { color: white; border: 1px solid rgb(255 255 255 / 70%); }
+
+/* Search */
+.market-search { display: block; width: 100%; max-width: 420px; min-height: 48px; margin-bottom: 14px; padding: 0 18px; border: 1px solid #cbd3c3; border-radius: 10px; background: #fff; font-size: 16px; }
+.market-empty { padding: 32px; border: 1px dashed #b9c4ae; border-radius: 12px; text-align: center; }
+
+/* Buyer or farmer choice */
+.role-choice { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 0 16px; padding: 0; border: 0; font-size: 14px; }
+.role-choice legend { margin-bottom: 8px; font-weight: 700; }
+
+@media (max-width: 640px) {
+    .menu-toggle { display: flex; }
+    .input-wrap input { font-size: 16px; }
+}
+@media (max-width: 520px) {
+    .market-grid { grid-template-columns: 1fr; }
+    .market-photo { height: 220px; }
+}
