@@ -1,5 +1,49 @@
 (() => {
     const $ = (s) => document.querySelector(s);
+    const scrollStories = [...document.querySelectorAll("[data-scroll-story]")].map((element) => ({
+        element,
+        slides: [...element.querySelectorAll("[data-scroll-slide]")],
+        progress: [...element.querySelectorAll(".story-progress span")],
+        stage: element.querySelector(".hero-stage, .scroll-story-stage")
+    })).filter((story) => story.slides.length > 1 && story.stage);
+
+    if (scrollStories.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        scrollStories.forEach((story) => story.element.classList.add("is-scroll-story"));
+        let frameRequested = false;
+
+        const updateStories = () => {
+            scrollStories.forEach((story) => {
+                const scrollDistance = story.element.offsetHeight - story.stage.offsetHeight;
+                const progress = scrollDistance > 0
+                    ? Math.min(1, Math.max(0, -story.element.getBoundingClientRect().top / scrollDistance))
+                    : 0;
+                const activeIndex = Math.min(story.slides.length - 1, Math.floor(progress * story.slides.length));
+
+                story.slides.forEach((slide, index) => {
+                    const isActive = index === activeIndex;
+                    slide.classList.toggle("is-active", isActive);
+                    slide.setAttribute("aria-hidden", String(!isActive));
+                    slide.inert = !isActive;
+                });
+                story.progress.forEach((step, index) => {
+                    step.classList.toggle("is-active", index === activeIndex);
+                    step.classList.toggle("is-complete", index < activeIndex);
+                });
+            });
+            frameRequested = false;
+        };
+
+        const requestStoryUpdate = () => {
+            if (frameRequested) return;
+            frameRequested = true;
+            window.requestAnimationFrame(updateStories);
+        };
+
+        window.addEventListener("scroll", requestStoryUpdate, { passive: true });
+        window.addEventListener("resize", requestStoryUpdate);
+        updateStories();
+    }
+
     const header = $(".site-header");
     const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });

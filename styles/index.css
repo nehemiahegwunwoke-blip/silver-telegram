@@ -64,6 +64,13 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .button-lime:hover { background: #e6f798; box-shadow: 0 8px 20px rgb(13 28 17 / 17%); }
 .menu-toggle { display: none; }
 .hero { position: relative; min-height: 720px; min-height: min(800px, 100svh); display: flex; align-items: center; overflow: hidden; color: white; background: #314533; }
+.hero-stage { position: relative; width: 100%; min-height: inherit; display: flex; align-items: center; overflow: hidden; color: white; background: #314533; }
+.hero.is-scroll-story { height: 220svh; min-height: 0; display: block; overflow: visible; }
+.hero.is-scroll-story .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 720px; }
+.scroll-story { position: relative; }
+.scroll-story.is-scroll-story { height: 220svh; }
+.scroll-story.is-scroll-story > .scroll-story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 720px; overflow: hidden; }
+.scroll-story-stage { position: relative; display: flex; align-items: center; }
 .hero-image, .hero-shade { position: absolute; inset: 0; }
 .hero-image { background: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat; transform: scale(1.02); }
 .hero-shade { z-index: 1; background: linear-gradient(90deg, rgb(15 31 19 / 78%) 0%, rgb(18 32 19 / 61%) 42%, rgb(20 30 18 / 12%) 100%), linear-gradient(0deg, rgb(15 28 16 / 30%), transparent 50%); }
@@ -80,6 +87,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 h1, h2, h3, p { margin-top: 0; }
 h1, h2 { font-family: Manrope, sans-serif; font-weight: 600; letter-spacing: -2.6px; }
 .hero h1 { margin-bottom: 21px; font-size: clamp(58px, 8vw, 104px); line-height: .99; }
+.hero-title, .story-title { display: grid; }
+.hero-title-slide, .story-title-slide { grid-area: 1 / 1; opacity: 0; transform: translateY(18px); transition: opacity .38s ease, transform .48s cubic-bezier(.2,.7,.2,1); }
+.hero-title-slide.is-active, .story-title-slide.is-active { opacity: 1; transform: translateY(0); }
 h1 em, h2 em { font-family: var(--serif); font-weight: 400; }
 .hero h1 em { color: var(--lime); }
 .hero-copy { max-width: 455px; margin-bottom: 30px; color: rgb(255 255 255 / 82%); font-size: 15px; line-height: 1.8; }
@@ -95,10 +105,22 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 400; }
 .avatar-stack i:nth-child(3) { background: #edcc9d; }
 .hero-scroll { position: absolute; right: max(32px, calc((100% - 1180px) / 2)); bottom: 36px; display: flex; align-items: center; gap: 15px; color: rgb(255 255 255 / 75%); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
 .hero-scroll span:last-child { font-size: 17px; }
+.hero-story-progress { position: absolute; z-index: 3; bottom: 41px; left: max(36px, calc((100% - 1200px) / 2)); width: 124px; display: flex; gap: 7px; }
+.story-progress { display: none; }
+.hero.is-scroll-story .story-progress, .scroll-story.is-scroll-story .story-progress, .impact.impact-story.is-scroll-story .story-progress { display: flex; }
+.section-story-progress { position: absolute; z-index: 4; bottom: 38px; left: max(36px, calc((100% - 1200px) / 2)); width: 124px; gap: 7px; }
+.hero-story-progress span { height: 3px; flex: 1; border-radius: 4px; background: rgb(255 255 255 / 38%); transition: background .3s ease; }
+.section-story-progress span { height: 3px; flex: 1; border-radius: 4px; background: rgb(40 82 58 / 22%); transition: background .3s ease; }
+.hero-story-progress span.is-active, .hero-story-progress span.is-complete { background: var(--lime); }
+.section-story-progress span.is-active, .section-story-progress span.is-complete { background: #739454; }
+.impact-stage .section-story-progress span { background: rgb(255 255 255 / 38%); }
+.impact-stage .section-story-progress span.is-active, .impact-stage .section-story-progress span.is-complete { background: var(--lime); }
 .ticker { overflow: hidden; padding: 18px 0; color: #f7f8f2; background: #294c33; }
 .ticker-track { min-width: max-content; display: flex; align-items: center; justify-content: space-around; gap: 40px; padding: 0 24px; font-family: Manrope, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; }
 .ticker-track b { color: var(--lime); font-size: 15px; }
 .intro { padding-bottom: 104px; }
+.intro.section-pad { padding: 0 0 104px; }
+.intro-story .intro-grid { margin-bottom: 0; }
 .intro-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 70px; align-items: end; margin-bottom: 65px; }
 h2 { margin-bottom: 0; font-size: clamp(40px, 5vw, 63px); line-height: 1.05; }
 h2 em { color: #628149; }
@@ -114,6 +136,8 @@ h2 em { color: #628149; }
 .feature-card h3 { margin: 54px 0 10px; font-family: Manrope, sans-serif; font-size: 20px; letter-spacing: -.5px; }
 .feature-card p { max-width: 280px; margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .market { background: #f0f2eb; }
+.market.section-pad { padding: 0 0 120px; }
+.market-story .section-heading { margin-bottom: 0; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 48px; margin-bottom: 48px; }
 .section-heading-side { max-width: 365px; padding-bottom: 5px; }
 .section-heading-side p { margin-bottom: 17px; }
@@ -159,6 +183,10 @@ h2 em { color: #628149; }
 .market-card-foot a { display: inline-flex; align-items: center; gap: 6px; color: var(--green); font-weight: 700; }
 .market-disclaimer { margin: 17px 0 0; color: #879084; font-size: 10px; }
 .impact { min-height: 560px; display: grid; grid-template-columns: 1fr 1fr; color: white; background: #24432e; }
+.impact.impact-story { min-height: 0; display: block; overflow: visible; }
+.impact.impact-story.is-scroll-story { height: 220svh; }
+.impact-stage { position: relative; min-height: 560px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; color: white; background: #24432e; }
+.impact.impact-story.is-scroll-story .impact-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; }
 .impact-photo { min-height: 560px; background: url("https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1200&q=85") center / cover no-repeat; }
 .impact-panel { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; overflow: hidden; padding: 80px clamp(42px, 8vw, 125px); }
 .impact-panel h2 { position: relative; z-index: 1; margin-bottom: 22px; font-size: clamp(39px, 4.5vw, 58px); }
@@ -167,6 +195,7 @@ h2 em { color: #628149; }
 .impact-panel .button { position: relative; z-index: 1; }
 .impact-decoration { position: absolute; right: -24px; bottom: -96px; color: rgb(255 255 255 / 5%); font-size: 290px; }
 .join { padding-block: 92px; }
+.join.section-pad { padding: 0 0 92px; }
 .join-card { display: grid; grid-template-columns: 1fr .9fr; gap: 80px; align-items: center; padding: 62px 68px; border: 1px solid #e2e8db; border-radius: 22px; background: #edf1e8; }
 .join-copy h2 { margin-bottom: 16px; font-size: clamp(43px, 5vw, 60px); }
 .join-copy > p:last-child { max-width: 440px; margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
@@ -199,6 +228,7 @@ h2 em { color: #628149; }
     .navigation { gap: 20px; }
     .navigation > a:not(.button) { font-size: 11px; }
     .hero-molecule { right: -100px; width: min(76vw, 620px); opacity: .24; }
+    .section-story-progress { left: 24px; }
     .feature-grid { grid-template-columns: repeat(2, 1fr); }
     .feature-card:last-child { grid-column: 1 / -1; }
     .market-snapshot { grid-template-columns: 1fr 1.2fr; gap: 24px; }
@@ -225,6 +255,7 @@ h2 em { color: #628149; }
     .navigation > a:not(.button) { padding: 14px 0; border-bottom: 1px solid rgb(255 255 255 / 13%); font-size: 13px; }
     .navigation .nav-cta { align-self: flex-start; margin-top: 15px; }
     .hero { min-height: 720px; min-height: 94svh; }
+    .hero.is-scroll-story { height: 220svh; }
     .hero-image { background-position: 57% center; }
     .hero-shade { background: linear-gradient(90deg, rgb(15 31 19 / 78%), rgb(18 32 19 / 37%)), linear-gradient(0deg, rgb(15 28 16 / 24%), transparent 50%); }
     .hero-molecule { top: 56%; right: -195px; width: 560px; max-height: 60vh; opacity: .2; }
@@ -234,6 +265,8 @@ h2 em { color: #628149; }
     .hero-actions { align-items: flex-start; flex-direction: column; gap: 19px; }
     .hero-note { margin-top: 36px; }
     .hero-scroll { right: 20px; bottom: 22px; font-size: 8px; }
+    .hero-story-progress { bottom: 27px; left: 20px; width: 90px; }
+    .section-story-progress { bottom: 24px; left: 20px; width: 90px; }
     .ticker-track { justify-content: flex-start; gap: 24px; font-size: 9px; }
     .intro-grid { grid-template-columns: 1fr; gap: 21px; margin-bottom: 36px; }
     .eyebrow { margin-bottom: 17px; font-size: 9px; letter-spacing: 1.3px; }
@@ -261,6 +294,8 @@ h2 em { color: #628149; }
     .listing-type { font-size: 7px; }
     .listing-tag { top: 7px; left: 7px; padding: 6px; font-size: 7px; }
     .impact { grid-template-columns: 1fr; }
+    .impact-stage { grid-template-columns: 1fr; grid-template-rows: 280px auto; }
+    .impact.impact-story.is-scroll-story .impact-stage { height: 100svh; min-height: 720px; grid-template-rows: 280px 1fr; }
     .impact-photo { min-height: 280px; }
     .impact-panel { min-height: 445px; padding: 55px 25px; }
     .impact-panel h2 { font-size: 47px; }
@@ -277,4 +312,8 @@ h2 em { color: #628149; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    .hero.is-scroll-story { height: auto; min-height: 720px; display: flex; overflow: hidden; }
+    .hero.is-scroll-story .hero-stage { position: relative; top: auto; height: auto; min-height: inherit; }
+    .scroll-story.is-scroll-story, .impact.impact-story { height: auto; }
+    .scroll-story.is-scroll-story > .scroll-story-stage, .impact.impact-story .impact-stage { position: relative; top: auto; height: auto; min-height: 720px; }
 }
